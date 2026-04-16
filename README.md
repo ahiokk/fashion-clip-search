@@ -1,12 +1,6 @@
 # Поиск fashion-товаров с помощью CLIP
 
-<p align="center">
-  <img src="assets/project-banner.svg" alt="Баннер проекта Fashion CLIP Search" width="100%">
-</p>
-
-<p align="center">
   Дообучение <code>CLIP</code> для мультимодального поиска fashion-товаров: от текстового запроса к наиболее релевантным изображениям.
-</p>
 
 ## О проекте
 
