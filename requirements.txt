@@ -1,0 +1,8 @@
+kagglehub
+pandas
+Pillow
+matplotlib
+scikit-learn
+torch
+transformers
+jupyter

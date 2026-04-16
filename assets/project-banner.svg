@@ -1,0 +1,103 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="62" y1="38" x2="1127" y2="399" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E9"/>
+      <stop offset="1" stop-color="#DDE7DF"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="57" y1="62" x2="559" y2="363" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#163832"/>
+      <stop offset="1" stop-color="#274E46"/>
+    </linearGradient>
+    <linearGradient id="card" x1="714" y1="100" x2="1071" y2="328" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8EE"/>
+      <stop offset="1" stop-color="#F3E6D3"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="830" y1="78" x2="1095" y2="283" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D47A63"/>
+      <stop offset="1" stop-color="#B95440"/>
+    </linearGradient>
+    <filter id="shadow" x="676" y="63" width="423" height="286" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dx="0" dy="16"/>
+      <feGaussianBlur stdDeviation="18"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.103529 0 0 0 0 0.168627 0 0 0 0 0.14902 0 0 0 0.14 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="30" fill="url(#bg)"/>
+  <circle cx="1056" cy="73" r="130" fill="#EED2B2" fill-opacity="0.55"/>
+  <circle cx="996" cy="345" r="116" fill="#C3D8CC" fill-opacity="0.72"/>
+  <circle cx="121" cy="348" r="98" fill="#E6DCC7" fill-opacity="0.66"/>
+
+  <rect x="56" y="56" width="520" height="308" rx="30" fill="url(#panel)"/>
+
+  <text x="92" y="132" fill="#FFF8EE" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">
+    Fashion CLIP Search
+  </text>
+  <text x="92" y="173" fill="#DCE9E1" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">
+    Fine-tuned multimodal retrieval for product search
+  </text>
+  <text x="92" y="206" fill="#C5D6CD" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400">
+    Text query -> CLIP embeddings -> top-k catalog results
+  </text>
+
+  <rect x="92" y="242" width="128" height="36" rx="18" fill="#FFF8EE"/>
+  <text x="123" y="265" fill="#163832" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">
+    CLIP
+  </text>
+
+  <rect x="232" y="242" width="150" height="36" rx="18" fill="#D47A63"/>
+  <text x="260" y="265" fill="#FFF8EE" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">
+    Retrieval
+  </text>
+
+  <rect x="394" y="242" width="126" height="36" rx="18" fill="#E6DCC7"/>
+  <text x="425" y="265" fill="#163832" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">
+    Fashion
+  </text>
+
+  <rect x="92" y="300" width="436" height="40" rx="20" fill="#21463F"/>
+  <circle cx="118" cy="320" r="7" fill="#D47A63"/>
+  <text x="138" y="326" fill="#FFF8EE" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="400">
+    query = "blue sunglasses"
+  </text>
+
+  <g filter="url(#shadow)">
+    <rect x="694" y="83" width="387" height="250" rx="28" fill="url(#card)"/>
+  </g>
+
+  <rect x="724" y="113" width="148" height="178" rx="24" fill="#FAF1E4"/>
+  <rect x="892" y="113" width="148" height="178" rx="24" fill="#FAF1E4"/>
+
+  <rect x="739" y="128" width="118" height="118" rx="22" fill="url(#accent)"/>
+  <circle cx="798" cy="181" r="34" fill="#FFF8EE" fill-opacity="0.14"/>
+  <rect x="757" y="155" width="82" height="34" rx="17" fill="#FFF8EE" fill-opacity="0.94"/>
+  <circle cx="782" cy="172" r="10" stroke="#163832" stroke-width="5"/>
+  <circle cx="813" cy="172" r="10" stroke="#163832" stroke-width="5"/>
+  <path d="M792 172H803" stroke="#163832" stroke-width="5" stroke-linecap="round"/>
+  <path d="M760 207C773 197 824 197 837 207" stroke="#FFF8EE" stroke-width="8" stroke-linecap="round"/>
+
+  <rect x="907" y="128" width="118" height="118" rx="22" fill="#C95B47"/>
+  <path d="M942 176C942 155 958 140 980 140C1001 140 1018 155 1018 176V201C1018 215 1006 227 992 227H968C954 227 942 215 942 201V176Z" fill="#FFF8EE" fill-opacity="0.95"/>
+  <path d="M956 156C963 149 972 145 980 145C989 145 998 149 1004 156" stroke="#FFF8EE" stroke-width="8" stroke-linecap="round"/>
+
+  <text x="741" y="273" fill="#163832" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">
+    Top result
+  </text>
+  <text x="741" y="295" fill="#4B5F59" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">
+    Sunglasses matched to the query
+  </text>
+
+  <text x="909" y="273" fill="#163832" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">
+    Similar item
+  </text>
+  <text x="909" y="295" fill="#4B5F59" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">
+    Retrieved from the same embedding space
+  </text>
+
+  <path d="M601 210C644 210 646 183 688 183" stroke="#D47A63" stroke-width="10" stroke-linecap="round"/>
+  <path d="M675 164L705 183L675 201" fill="#D47A63"/>
+</svg>
