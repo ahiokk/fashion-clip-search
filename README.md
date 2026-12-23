@@ -1,105 +1,50 @@
-# Поиск fashion-товаров с помощью CLIP
+# Finding clothing by text with CLIP
 
-<p align="center">
-  <img src="assets/project-banner.svg" alt="Баннер проекта" width="100%">
-</p>
+[Read in Russian](README_RU.md)
 
-<p align="center">
-  Дообучение <code>CLIP</code> для мультимодального поиска fashion-товаров: от текстового запроса к наиболее релевантным изображениям.
-</p>
+![Text-to-image search for a fashion catalog](assets/project-banner-en.svg)
 
-## О проекте
+Type `red skirt` or `blue sunglasses` and the notebook returns the closest product photos from the catalog. I fine-tuned `openai/clip-vit-base-patch32` on product images and descriptions, then used the same embedding space to compare each search query with the images.
 
-В этом проекте реализован полный ML-пайплайн мультимодального поиска по каталогу fashion-товаров на базе CLIP: от подготовки и очистки данных до дообучения модели, построения эмбеддингов и поиска релевантных изображений по текстовому запросу. Проект демонстрирует навыки работы с foundation models, `PyTorch` и `Transformers`, подготовкой данных и решением прикладной задачи semantic retrieval.
+[Open the notebook](fashion-search-with-clip.ipynb)
 
-Проект хорошо подходит для портфолио, потому что объединяет:
+## Example searches
 
-- адаптацию foundation model под прикладную задачу;
-- очистку и подготовку датасета;
-- обучение модели и сохранение чекпоинтов;
-- построение эмбеддингов для всего каталога;
-- семантический text-to-image поиск.
-
-## Кратко о проекте
-
-| Параметр | Значение |
+| Red skirt | Blue sunglasses |
 | --- | --- |
-| Задача | Поиск fashion-товаров |
-| Базовая модель | `openai/clip-vit-base-patch32` |
-| Размер датасета | `44,441` исходных записей |
-| После очистки | `44,160` пар «изображение-описание» |
-| Разбиение | `39,744` train / `4,416` holdout |
-| Обучение | `4` эпохи, `AdamW`, `lr=1e-5`, batch size `32` |
-| Финальный train loss | `0.1425` |
-| Финальный train CLIP score | `31.0674` |
-| Финальный holdout CLIP score | `30.4480` |
+| ![Results for red skirt](assets/query-red-skirt.png) | ![Results for blue sunglasses](assets/query-blue-sunglasses.png) |
 
-## Что делает ноутбук
+## Preparing the catalog
 
-1. Загружает fashion-датасет с изображениями товаров и текстовыми описаниями.
-2. Удаляет дубликаты и пропуски в текстах.
-3. Дообучает CLIP на очищенных парах «изображение-описание».
-4. Сохраняет чекпоинты после каждой эпохи.
-5. Строит нормализованные эмбеддинги для всех изображений каталога.
-6. Выполняет поиск top-k товаров по произвольному текстовому запросу.
+The source contained 44,441 records. Removing duplicates and entries with missing descriptions left 44,160 image and text pairs. I used 39,744 for training and held out 4,416 for evaluation.
 
-## Результаты обучения
+The notebook trains CLIP for four epochs with AdamW, a learning rate of `1e-5` and a batch size of 32. It saves a checkpoint after each epoch. For search, it precomputes normalized image embeddings, encodes the query and returns the top matches.
 
-<p align="center">
-  <img src="assets/training-loss.png" alt="График train loss по эпохам" width="48%">
-  <img src="assets/clip-score.png" alt="График CLIP score по эпохам" width="48%">
-</p>
+## Training results
 
-Обучение выглядит стабильным: loss снижается от первой эпохи к последней, а holdout CLIP score растет с `29.6219` до `30.4480`.
+The held-out CLIP score rose from 29.6219 after the first epoch to 30.4480 after the fourth.
 
-## Примеры поиска
+| Final measurement | Value |
+| --- | ---: |
+| Training loss | 0.1425 |
+| Training CLIP score | 31.0674 |
+| Held-out CLIP score | 30.4480 |
 
-<p align="center">
-  <img src="assets/query-red-skirt.png" alt="Результаты поиска по запросу red skirt" width="48%">
-  <img src="assets/query-blue-sunglasses.png" alt="Результаты поиска по запросу blue sunglasses" width="48%">
-</p>
+[Training loss](assets/training-loss.png) | [CLIP score by epoch](assets/clip-score.png)
 
-Лучше всего модель работает на запросах, близких к домену каталога, например `red skirt` и `blue sunglasses`: в выдаче оказываются визуально и семантически близкие товары.
+These scores measure how well images and captions align. To measure search quality directly, I would label relevant products for a set of queries and report Recall@K and mean reciprocal rank.
 
-## Стек
+## Reproduce the experiment
 
-`Python` `PyTorch` `Transformers` `CLIP` `Pandas` `Matplotlib` `Scikit-learn` `Jupyter`
+Use the following commands in Windows PowerShell.
 
-## Структура репозитория
-
-```text
-.
-|-- assets/
-|   |-- clip-score.png
-|   |-- project-banner.svg
-|   |-- query-blue-sunglasses.png
-|   |-- query-red-skirt.png
-|   |-- training-loss.png
-|-- fashion-search-with-clip.ipynb
-|-- requirements.txt
-`-- .gitignore
-```
-
-## Как запустить
-
-```bash
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 jupyter notebook
 ```
 
-После этого открой `fashion-search-with-clip.ipynb` и запусти ноутбук сверху вниз.
+Open [fashion-search-with-clip.ipynb](fashion-search-with-clip.ipynb) in the repository root and check the local dataset paths before running the cells in order. The notebook uses PyTorch, Transformers, pandas, scikit-learn and Matplotlib. The data, checkpoints and catalog embeddings are excluded from Git.
 
-## Примечания
-
-- Крупные артефакты вроде датасета, чекпоинтов и файлов с эмбеддингами исключены из Git.
-- Ноутбук оставлен в корне репозитория, чтобы не ломать текущие относительные пути к данным.
-- Для улучшения качества на более сложных запросах можно добавить полноценные retrieval-метрики, hard negative mining и отдельный индекс для поиска.
-
-## Что можно улучшить дальше
-
-- Добавить retrieval-метрики, например `Recall@K` и `MRR`.
-- Заменить brute-force поиск на `FAISS`.
-- Вынести код из ноутбука в переиспользуемые Python-модули.
-- Добавить небольшой `Streamlit` или `Gradio`-демо-интерфейс.
+The notebook uses exhaustive search. For a larger catalog, the next steps would be an index such as FAISS and more training examples where visually similar items differ in a key attribute.
